@@ -9,7 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q WeTube-v1.3.zip
+        run: |
+          ZIP=$(ls WeTube-v*.zip | sort -V | tail -n 1)
+          echo "Memakai $ZIP"
+          unzip -q "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
